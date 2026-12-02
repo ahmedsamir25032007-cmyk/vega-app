@@ -1,5 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
+import { BlurView } from 'expo-blur';
+import { isTV } from '../../../../lib/tv/constants';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import AppText from '../../../../components/ui/Text';
 import { useM3Colors } from '../../../../theme/M3PaletteContext';
@@ -47,11 +49,12 @@ export const BoxOfficePage: React.FC<BoxOfficePageProps> = ({ data }) => {
       <SectionHeading icon="currency-usd" title="Box Office" />
       <View
         style={{
-          backgroundColor: colors.surfaceContainerLow,
-          borderColor: colors.outlineVariant,
+          backgroundColor: isTV ? colors.surfaceContainerLow : 'rgba(18,20,28,0.58)',
+          borderColor: isTV ? colors.outlineVariant : 'rgba(255,255,255,0.16)',
           borderRadius: 22,
           borderWidth: 1,
           gap: 14,
+          overflow: 'hidden',
           padding: 18,
         }}>
         {stats.map(item => {
@@ -123,10 +126,11 @@ export const BoxOfficePage: React.FC<BoxOfficePageProps> = ({ data }) => {
         <View
           style={{
             alignItems: 'center',
-            backgroundColor: colors.surfaceContainerLow,
-            borderColor: colors.outlineVariant,
+            backgroundColor: isTV ? colors.surfaceContainerLow : 'rgba(18,20,28,0.58)',
+            borderColor: isTV ? colors.outlineVariant : 'rgba(255,255,255,0.16)',
             borderRadius: 22,
             borderWidth: 1,
+            overflow: 'hidden',
             flexDirection: 'row',
             justifyContent: 'space-between',
             marginTop: 14,
