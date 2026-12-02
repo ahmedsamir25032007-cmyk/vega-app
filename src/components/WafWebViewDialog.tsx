@@ -22,6 +22,7 @@ import {
   storeJarCookies,
 } from '../lib/sandbox/providerCookieJar';
 import {dismissWafOperations} from '../lib/services/wafSession';
+import {isTV} from '../lib/tv';
 import {useM3Colors} from '../theme/M3PaletteContext';
 import AppText from './ui/Text';
 import TVTouchable from './tv/TVTouchable';
@@ -282,8 +283,14 @@ const WafWebViewDialog = () => {
       onRequestClose={() => cancel()}>
       <View className="flex-1 bg-black/60 justify-center items-center p-4">
         <View
-          className="bg-tertiary rounded-2xl overflow-hidden w-full"
-          style={{height: '80%', maxWidth: 560}}>
+          className="rounded-2xl overflow-hidden w-full"
+          style={{
+            height: '80%',
+            maxWidth: 560,
+            backgroundColor: isTV ? '#25252B' : 'rgba(18, 20, 28, 0.94)',
+            borderColor: 'rgba(255, 255, 255, 0.20)',
+            borderWidth: 1,
+          }}>
           {/* Header */}
           <View className="flex-row items-center justify-between px-4 py-3">
             <View className="flex-1 pr-2">
