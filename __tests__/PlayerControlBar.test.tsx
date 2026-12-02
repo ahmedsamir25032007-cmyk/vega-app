@@ -9,6 +9,8 @@ import PlayerControlBar, {
 import {normalizePlayerControlStyle, defaultPlayerControlStyle} from '../src/lib/player/controlStyle';
 
 jest.mock('@expo/vector-icons/MaterialCommunityIcons', () => 'Icon');
+jest.mock('expo-blur', () => ({BlurView: 'BlurView'}));
+jest.mock('react-native-linear-gradient', () => 'LinearGradient');
 jest.mock('@expo/vector-icons/MaterialIcons', () => 'Icon');
 jest.mock('../src/lib/tv/useTVFocusBorderColor', () => ({
   useTVFocusBorderColor: () => '#fff',
