@@ -79,10 +79,29 @@ const HeaderIconButton = ({
       onPress={onPress}
       style={{
         alignItems: 'center',
+        backgroundColor: isTV ? 'transparent' : 'rgba(18,20,28,0.52)',
+        borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.22)',
+        borderRadius: 22,
+        borderWidth: isTV ? 0 : 0.8,
         height: 44,
         justifyContent: 'center',
+        overflow: 'hidden',
         width: 44,
       }}>
+      {!isTV ? (
+        <BlurView
+          pointerEvents="none"
+          intensity={30}
+          tint="dark"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+          }}
+        />
+      ) : null}
       <MaterialCommunityIcons name={icon} size={28} color={colors.primary} />
     </TVFocusable>
   );
