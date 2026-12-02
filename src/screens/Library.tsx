@@ -663,7 +663,7 @@ const Library = () => {
                   onPress={() => navigation.navigate('LocalContent', {collectionId: activeCollection?.id})}
                   borderRadius={18}
                   focusBorderColor={focusBorderColor}
-                  style={{padding: 8, borderRadius: 18, backgroundColor: colors.surfaceContainerHigh}}>
+                  style={{padding: 8, borderRadius: 18, backgroundColor: isTV ? colors.surfaceContainerHigh : 'rgba(255,255,255,0.075)', borderWidth: isTV ? 0 : 1, borderColor: 'rgba(255,255,255,0.16)'}}>
                   <MaterialCommunityIcons name="folder-play-outline" size={22} color={colors.primary} />
                 </TVFocusable>
                 {editableCollection ? (
