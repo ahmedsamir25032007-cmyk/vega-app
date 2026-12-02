@@ -6,6 +6,7 @@ import BottomSheet, {
 import React, {ReactNode, useEffect, useRef, useState} from 'react';
 import {Image, Modal, Pressable, StyleSheet, View} from 'react-native';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import {isTV} from '../../lib/tv';
 import AppText from '../ui/Text';
 import {useM3Colors} from '../../theme/M3PaletteContext';
 
@@ -61,11 +62,15 @@ export const RemoteSheet: React.FC<RemoteSheetProps> = ({
             />
           )}
           backgroundStyle={{
-            backgroundColor: colors.surfaceContainerLow,
-            borderTopColor: 'rgba(255, 255, 255, 0.24)',
+            backgroundColor: isTV
+              ? colors.surfaceContainerLow
+              : 'rgba(18, 20, 28, 0.86)',
+            borderColor: 'rgba(255, 255, 255, 0.20)',
             borderTopLeftRadius: 28,
             borderTopRightRadius: 28,
             borderTopWidth: 1,
+            borderLeftWidth: isTV ? 0 : 1,
+            borderRightWidth: isTV ? 0 : 1,
           }}
           handleIndicatorStyle={{
             backgroundColor: 'rgba(255, 255, 255, 0.58)',
