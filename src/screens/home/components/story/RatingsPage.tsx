@@ -39,6 +39,7 @@ export const RatingsPage: React.FC<RatingsPageProps> = ({
           overflow: 'hidden',
           padding: 18,
         }}>
+        {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={30} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
         {/* Rating summary: Big Star + Score + Votes */}
         {formatRating(data.rating) ? (
           <View
@@ -142,6 +143,7 @@ export const RatingsPage: React.FC<RatingsPageProps> = ({
             overflow: 'hidden',
             padding: 18,
           }}>
+          {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={30} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
           <AppText
             role="labelMediumEmphasized"
             style={{
