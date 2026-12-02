@@ -328,7 +328,7 @@ it('renders a floating transparent overlay in Glass mode and a docked bar in Mat
   const blurView = tree.root.findByType(BlurView);
   expect(blurView.props.blurTarget.current).toBe(blurTarget);
   expect(blurView.props.tint).toBe('systemChromeMaterialDark');
-  expect(blurView.props.intensity).toBe(75);
+  expect(blurView.props.intensity).toBe(86);
   expect(blurView.props.blurReductionFactor).toBe(3.5);
 
   act(() => {
