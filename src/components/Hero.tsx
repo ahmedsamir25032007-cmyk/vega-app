@@ -25,6 +25,7 @@ import {
 } from 'react-native';
 import {extractImageAccent} from '../lib/imageAccent';
 import LinearGradient from 'react-native-linear-gradient';
+import {BlurView} from 'expo-blur';
 import {Gesture, GestureDetector} from 'react-native-gesture-handler';
 import Animated, {
   FadeIn,
@@ -193,10 +194,14 @@ const HeroTopButton = React.forwardRef<
         onPress={onPress}
         android_ripple={{color: filled ? 'rgba(0,0,0,0.16)' : 'rgba(255,255,255,0.18)', borderless: false}}
         style={{
-          backgroundColor: filled ? '#282828' : undefined,
-          borderRadius: filled ? 24 : undefined,
-          borderColor: filled ? '#404040' : undefined,
-          borderWidth: filled ? 1 : 0,
+          backgroundColor: filled
+            ? 'rgba(255,255,255,0.18)'
+            : 'rgba(8,10,16,0.24)',
+          borderRadius: 24,
+          borderColor: filled
+            ? 'rgba(255,255,255,0.36)'
+            : 'rgba(255,255,255,0.24)',
+          borderWidth: 1,
           alignItems: 'center',
           height: 48,
           justifyContent: 'center',
@@ -204,6 +209,17 @@ const HeroTopButton = React.forwardRef<
           overflow: 'hidden',
           width: 48,
         }}>
+        <BlurView
+          pointerEvents="none"
+          intensity={28}
+          tint="dark"
+          style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0}}
+        />
+        <LinearGradient
+          pointerEvents="none"
+          colors={['rgba(255,255,255,0.24)', 'rgba(255,255,255,0.025)']}
+          style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0}}
+        />
         <MaterialCommunityIcons
           name={icon}
           size={filled ? 26 : 30}
