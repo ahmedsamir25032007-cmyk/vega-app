@@ -454,6 +454,7 @@ const MediaPosterCardBase = React.forwardRef<View, MediaPosterCardProps>(
                     ) : null}
                   </View>
                 </View>
+              </>
             );
           }}
         </PosterTouchable>
