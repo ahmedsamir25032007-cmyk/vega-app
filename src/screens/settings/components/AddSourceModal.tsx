@@ -1,5 +1,6 @@
 import {MaterialCommunityIcons} from '@expo/vector-icons';
 import React, {useEffect, useState} from 'react';
+import {BlurView} from 'expo-blur';
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -173,13 +174,24 @@ export const AddSourceModal: React.FC<AddSourceModalProps> = ({
         />
         <View
           style={{
-            backgroundColor: colors.surfaceContainerHigh,
+            backgroundColor: isTV ? colors.surfaceContainerHigh : 'rgba(18, 20, 28, 0.72)',
+            borderColor: isTV ? colors.outlineVariant : 'rgba(255, 255, 255, 0.24)',
             borderRadius: 28,
+            borderWidth: 1,
             maxWidth: 420,
             overflow: 'hidden',
             padding: 24,
             width: 340,
           }}>
+          {!isTV ? (
+            <BlurView
+              pointerEvents="none"
+              tint="dark"
+              intensity={76}
+              blurMethod={Platform.OS === 'android' ? 'dimezisBlurView' : undefined}
+              style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}}
+            />
+          ) : null}
           <View className="flex-row items-center justify-between mb-3">
             <Text
               className="text-base font-semibold w-fit"
