@@ -138,6 +138,7 @@ class GlassRefractionView(context: ThemedReactContext) :
 
         val oldVisibility = visibility
         val parentGroup = parent as? ViewGroup
+        val oldParentVisibility = parentGroup?.visibility
         val ownIndex = parentGroup?.indexOfChild(this) ?: -1
         val hiddenSiblings = mutableListOf<Pair<View, Int>>()
         val rootLocation = IntArray(2)
@@ -148,13 +149,19 @@ class GlassRefractionView(context: ThemedReactContext) :
         originY = (viewLocation[1] - rootLocation[1]).toFloat()
 
         try {
-            // Preserve material layers below this view; exclude foreground content.
-            visibility = INVISIBLE
-            if (parentGroup != null && ownIndex >= 0) {
-                for (index in ownIndex + 1 until parentGroup.childCount) {
-                    val sibling = parentGroup.getChildAt(index)
-                    hiddenSiblings += sibling to sibling.visibility
-                    sibling.visibility = INVISIBLE
+            // Hide the complete glass host while drawing the backdrop. Hiding
+            // only this shader child leaves the host's own BlurView/gradient in
+            // the snapshot, so the lens merely refracts an already-blurred copy.
+            if (parentGroup != null && parentGroup !== root) {
+                parentGroup.visibility = INVISIBLE
+            } else {
+                visibility = INVISIBLE
+                if (parentGroup != null && ownIndex >= 0) {
+                    for (index in ownIndex + 1 until parentGroup.childCount) {
+                        val sibling = parentGroup.getChildAt(index)
+                        hiddenSiblings += sibling to sibling.visibility
+                        sibling.visibility = INVISIBLE
+                    }
                 }
             }
             val canvas = Canvas(fresh)
@@ -164,9 +171,13 @@ class GlassRefractionView(context: ThemedReactContext) :
             fresh.recycle()
             return
         } finally {
-            visibility = oldVisibility
-            hiddenSiblings.forEach { (sibling, oldState) ->
-                sibling.visibility = oldState
+            if (parentGroup != null && parentGroup !== root) {
+                parentGroup.visibility = oldParentVisibility ?: VISIBLE
+            } else {
+                visibility = oldVisibility
+                hiddenSiblings.forEach { (sibling, oldState) ->
+                    sibling.visibility = oldState
+                }
             }
         }
 
@@ -221,11 +232,21 @@ class GlassRefractionView(context: ThemedReactContext) :
         effect.setFloatUniform("touch", touchX, touchY)
         effect.setFloatUniform("scale", sourceScale)
         effect.setFloatUniform("progress", progress)
-        effect.setFloatUniform("radius", 148f * resources.displayMetrics.density)
-        effect.setFloatUniform("strength", 19f * resources.displayMetrics.density)
+        val density = resources.displayMetrics.density
+        val radius = 148f * density
+        effect.setFloatUniform("radius", radius)
+        effect.setFloatUniform("strength", 19f * density)
         effect.setFloatUniform("opacity", opacity)
         paint.shader = effect
-        canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), paint)
+        // Limit shader work to the moving lens instead of shading the whole
+        // drawer/tab bar on every animation frame.
+        val left = (touchX - radius).coerceAtLeast(0f)
+        val top = (touchY - radius).coerceAtLeast(0f)
+        val right = (touchX + radius).coerceAtMost(width.toFloat())
+        val bottom = (touchY + radius).coerceAtMost(height.toFloat())
+        if (right > left && bottom > top) {
+            canvas.drawRect(left, top, right, bottom, paint)
+        }
     }
 
     override fun onDetachedFromWindow() {
