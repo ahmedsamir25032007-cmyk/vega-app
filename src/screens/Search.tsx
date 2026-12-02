@@ -38,57 +38,57 @@ const SearchResultItem = memo(
     return (
       <View style={{paddingHorizontal: 16, paddingVertical: 5}}>
         <Surface level="low" style={{borderRadius: 20}}>
-        <TVFocusable
-          onPress={handlePress}
-          borderRadius={20}
-          focusScale={1}
-          showFocusBorder={true}
-          focusedStyle={{
-            backgroundColor: colors.surfaceContainerHigh,
-          }}
-          accessibilityRole="button"
-          accessibilityLabel={`Search result: ${item.Title}`}
-          style={{
-            backgroundColor: isTV ? colors.surfaceContainerLow : 'transparent',
-            borderRadius: 20,
-            padding: 14,
-          }}>
-          <View style={{alignItems: 'center', flexDirection: 'row'}}>
-            <View
-              style={{
-                alignItems: 'center',
-                backgroundColor: colors.secondaryContainer,
-                borderRadius: 16,
-                height: 44,
-                justifyContent: 'center',
-                marginRight: 14,
-                width: 44,
-              }}>
+          <TVFocusable
+            onPress={handlePress}
+            borderRadius={20}
+            focusScale={1}
+            showFocusBorder={true}
+            focusedStyle={{
+              backgroundColor: colors.surfaceContainerHigh,
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={`Search result: ${item.Title}`}
+            style={{
+              backgroundColor: isTV ? colors.surfaceContainerLow : 'transparent',
+              borderRadius: 20,
+              padding: 14,
+            }}>
+            <View style={{alignItems: 'center', flexDirection: 'row'}}>
+              <View
+                style={{
+                  alignItems: 'center',
+                  backgroundColor: colors.secondaryContainer,
+                  borderRadius: 16,
+                  height: 44,
+                  justifyContent: 'center',
+                  marginRight: 14,
+                  width: 44,
+                }}>
+                <MaterialCommunityIcons
+                  name={item.Type === 'series' ? 'television' : 'movie-open'}
+                  size={22}
+                  color={colors.onSecondaryContainer}
+                />
+              </View>
+              <View style={{flex: 1}}>
+                <AppText
+                  role="bodyLargeEmphasized"
+                  style={{color: colors.onSurface}}>
+                  {item.Title}
+                </AppText>
+                <AppText
+                  role="bodySmall"
+                  style={{color: colors.onSurfaceVariant, marginTop: 2}}>
+                  {item.Type === 'series' ? 'TV Show' : 'Movie'} • {item.Year}
+                </AppText>
+              </View>
               <MaterialCommunityIcons
-                name={item.Type === 'series' ? 'television' : 'movie-open'}
-                size={22}
-                color={colors.onSecondaryContainer}
+                name="arrow-top-right"
+                size={20}
+                color={colors.onSurfaceVariant}
               />
             </View>
-            <View style={{flex: 1}}>
-              <AppText
-                role="bodyLargeEmphasized"
-                style={{color: colors.onSurface}}>
-                {item.Title}
-              </AppText>
-              <AppText
-                role="bodySmall"
-                style={{color: colors.onSurfaceVariant, marginTop: 2}}>
-                {item.Type === 'series' ? 'TV Show' : 'Movie'} • {item.Year}
-              </AppText>
-            </View>
-            <MaterialCommunityIcons
-              name="arrow-top-right"
-              size={20}
-              color={colors.onSurfaceVariant}
-            />
-          </View>
-        </TVFocusable>
+          </TVFocusable>
         </Surface>
       </View>
     );
