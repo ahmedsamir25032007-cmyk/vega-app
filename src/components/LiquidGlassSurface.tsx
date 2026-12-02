@@ -81,6 +81,7 @@ const LiquidGlassSurface = ({
   }, []);
 
   const handleTouchStart = useCallback((event: any) => {
+    onTouchStart?.(event);
     const point = readTouch(event);
     touchX.value = point.x;
     touchY.value = point.y;
@@ -104,6 +105,7 @@ const LiquidGlassSurface = ({
     secondSize.value = withDelay(95, withTiming(1, {duration: 820}));
     secondOpacity.value = withDelay(95, withTiming(0, {duration: 820}));
   }, [
+    onTouchStart,
     readTouch,
     secondOpacity,
     secondSize,
@@ -118,25 +120,37 @@ const LiquidGlassSurface = ({
   ]);
 
   const handleTouchMove = useCallback((event: any) => {
+    onTouchMove?.(event);
     const point = readTouch(event);
     touchX.value = point.x;
     touchY.value = point.y;
     setNativeTouch(previous =>
       previous.active ? {...point, active: true} : previous,
     );
-  }, [readTouch, touchX, touchY]);
+  }, [onTouchMove, readTouch, touchX, touchY]);
 
-  const handleTouchEnd = useCallback(() => {
+  const finishTouch = useCallback(() => {
     setNativeTouch(previous =>
       previous.active ? {...previous, active: false} : previous,
     );
     spotlightOpacity.value = withTiming(0, {duration: 380});
   }, [spotlightOpacity]);
 
+  const handleTouchEnd = useCallback((event: any) => {
+    onTouchEnd?.(event);
+    finishTouch();
+  }, [finishTouch, onTouchEnd]);
+
+  const handleTouchCancel = useCallback((event: any) => {
+    onTouchCancel?.(event);
+    finishTouch();
+  }, [finishTouch, onTouchCancel]);
+
   const handleLayout = useCallback((event: any) => {
+    onLayout?.(event);
     surfaceWidth.value = event.nativeEvent.layout.width;
     surfaceHeight.value = event.nativeEvent.layout.height;
-  }, [surfaceHeight, surfaceWidth]);
+  }, [onLayout, surfaceHeight, surfaceWidth]);
 
   const firstWaveStyle = useAnimatedStyle(() => ({
     left: touchX.value - waveRadius.value,
@@ -173,7 +187,7 @@ const LiquidGlassSurface = ({
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      onTouchCancel={handleTouchEnd}
+      onTouchCancel={handleTouchCancel}
       onLayout={handleLayout}>
       <BlurView
         pointerEvents="none"
