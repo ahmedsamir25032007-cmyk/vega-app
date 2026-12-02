@@ -105,17 +105,23 @@ class GlassRefractionView(context: ThemedReactContext) :
 
     fun setActive(value: Boolean) {
         if (value == active) return
-        active = value
         if (value) {
+            // Android versions without AGSL keep the JS water-ripple fallback
+            // and must not allocate a backdrop bitmap that cannot be rendered.
+            if (shader == null) return
+            active = true
             captureBackdrop()
             startedAt = 0L
             releasedAt = 0L
             progress = 0f
             opacity = 1f
             invalidateAndSchedule()
-        } else if (snapshot != null) {
-            releasedAt = SystemClock.uptimeMillis()
-            invalidateAndSchedule()
+        } else {
+            active = false
+            if (snapshot != null) {
+                releasedAt = SystemClock.uptimeMillis()
+                invalidateAndSchedule()
+            }
         }
     }
 
