@@ -1,5 +1,6 @@
 import React from 'react';
-import {Modal, ScrollView, Text, View} from 'react-native';
+import {BlurView} from 'expo-blur';
+import {Modal, Platform, ScrollView, Text, View} from 'react-native';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import {TVFocusable, TVFocusGuide} from './tv';
 import {PlayerControl, PlayerControlIcon} from './PlayerControlBar';
@@ -42,9 +43,19 @@ export default function PlayerMoreMenu({
             maxWidth: 440,
             maxHeight: '90%',
             padding: 14,
-            backgroundColor: '#171717',
-            borderRadius: 20,
+            backgroundColor: 'rgba(19, 21, 29, 0.76)',
+            borderRadius: 24,
+            borderWidth: 1,
+            borderColor: 'rgba(255, 255, 255, 0.20)',
+            overflow: 'hidden',
           }}>
+          <BlurView
+            pointerEvents="none"
+            tint="dark"
+            intensity={82}
+            blurMethod={Platform.OS === 'android' ? 'dimezisBlurView' : undefined}
+            style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}}
+          />
           <View
             style={{
               flexDirection: 'row',
