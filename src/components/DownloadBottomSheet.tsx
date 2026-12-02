@@ -1070,8 +1070,17 @@ const DownloadBottomSheet = ({
               pressBehavior="close"
             />
           )}
-          backgroundStyle={{ backgroundColor: colors.surfaceContainerLow }}
-          handleIndicatorStyle={{ backgroundColor: colors.outline }}
+          backgroundStyle={{
+            backgroundColor: colors.surfaceContainerLow,
+            borderTopColor: 'rgba(255, 255, 255, 0.24)',
+            borderTopLeftRadius: 28,
+            borderTopRightRadius: 28,
+            borderTopWidth: 1,
+          }}
+          handleIndicatorStyle={{
+            backgroundColor: 'rgba(255, 255, 255, 0.58)',
+            width: 40,
+          }}
           onChange={index => {
             if (index === -1) {
               setModal(false);
