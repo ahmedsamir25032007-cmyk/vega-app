@@ -298,7 +298,7 @@ export function GlassTabBar({
                   key={items[selectedIndex]?.key}
                   style={StyleSheet.absoluteFill}
                   tint="systemChromeMaterialDark"
-                  intensity={75}
+                  intensity={86}
                   blurReductionFactor={3.5}
                   blurMethod={Platform.OS === 'android' || blurTarget ? 'dimezisBlurView' : undefined}
                   blurTarget={blurTarget ? {current: blurTarget} : undefined}
@@ -308,6 +308,21 @@ export function GlassTabBar({
                 colors={['rgba(44, 44, 48, 0.22)', 'rgba(22, 22, 26, 0.18)']}
                 style={StyleSheet.absoluteFill}
               />
+              <LinearGradient
+                pointerEvents="none"
+                colors={[
+                  'rgba(255,255,255,0.22)',
+                  'rgba(255,255,255,0.055)',
+                  'rgba(255,30,66,0.045)',
+                  'rgba(0,0,0,0.08)',
+                ]}
+                locations={[0, 0.38, 0.78, 1]}
+                start={{x: 0.5, y: 0}}
+                end={{x: 0.5, y: 1}}
+                style={StyleSheet.absoluteFill}
+              />
+              <View pointerEvents="none" style={styles.topRim} />
+              <View pointerEvents="none" style={styles.bottomRim} />
               <Animated.View pointerEvents="none" style={[styles.waterRipple, rippleStyle]} />
               <Animated.View pointerEvents="none" style={[styles.waterRipple, styles.waterRippleSecond, rippleStyle2]} />
             </View>
@@ -410,8 +425,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(255, 255, 255, 0.09)',
+    borderColor: 'rgba(255, 255, 255, 0.22)',
     overflow: 'hidden',
+  },
+  topRim: {
+    position: 'absolute',
+    top: 0,
+    left: 18,
+    right: 18,
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: 'rgba(255,255,255,0.62)',
+    opacity: 0.78,
+  },
+  bottomRim: {
+    position: 'absolute',
+    bottom: 0,
+    left: 24,
+    right: 24,
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: 'rgba(255,255,255,0.16)',
   },
   waterRipple: {
     position: 'absolute',

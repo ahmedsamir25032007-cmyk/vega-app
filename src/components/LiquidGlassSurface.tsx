@@ -32,23 +32,26 @@ const NativeGlassRefraction =
 interface LiquidGlassSurfaceProps extends Omit<ViewProps, 'style'> {
   children: ReactNode;
   selected?: boolean;
+  /** Blur strength for different surface hierarchy levels (0–100). */
+  blurIntensity?: number;
   style?: StyleProp<ViewStyle>;
   contentStyle?: StyleProp<ViewStyle>;
 }
 
 /**
- * Independent optical-glass material for Vega.
+ * Shared Liquid Glass material for Vega.
  *
- * Android 13+ uses a native AGSL lens over a one-shot backdrop capture.
- * The lens follows the pointer while pressed and settles smoothly on release.
- * Other platforms retain the translucent material and animated water rings.
+ * Android 13+ adds an AGSL optical lens from a one-shot backdrop snapshot.
+ * All platforms retain the translucent body, moving specular highlight,
+ * layered water rings and polished edge reflections.
  */
 const LiquidGlassSurface = ({
   children,
   selected = false,
+  blurIntensity = Platform.OS === 'android' ? 38 : 48,
   style,
   contentStyle,
-  ...viewProps,
+  ...viewProps
 }: LiquidGlassSurfaceProps) => {
   const [nativeTouch, setNativeTouch] = useState({
     x: 0,
@@ -57,6 +60,7 @@ const LiquidGlassSurface = ({
   });
   const touchX = useSharedValue(0);
   const touchY = useSharedValue(0);
+  const spotlightOpacity = useSharedValue(0);
   const waveSize = useSharedValue(0);
   const waveOpacity = useSharedValue(0);
   const secondSize = useSharedValue(0);
@@ -81,6 +85,7 @@ const LiquidGlassSurface = ({
     touchX.value = point.x;
     touchY.value = point.y;
     setNativeTouch({...point, active: true});
+    spotlightOpacity.value = withTiming(1, {duration: 130});
 
     waveRadius.value = Math.max(
       90,
@@ -91,9 +96,9 @@ const LiquidGlassSurface = ({
     cancelAnimation(secondSize);
     cancelAnimation(secondOpacity);
     waveSize.value = 0.035;
-    waveOpacity.value = 0.2;
+    waveOpacity.value = 0.22;
     secondSize.value = 0.02;
-    secondOpacity.value = 0.12;
+    secondOpacity.value = 0.13;
     waveSize.value = withTiming(1, {duration: 720});
     waveOpacity.value = withTiming(0, {duration: 720});
     secondSize.value = withDelay(95, withTiming(1, {duration: 820}));
@@ -102,6 +107,7 @@ const LiquidGlassSurface = ({
     readTouch,
     secondOpacity,
     secondSize,
+    spotlightOpacity,
     surfaceHeight,
     surfaceWidth,
     touchX,
@@ -124,7 +130,8 @@ const LiquidGlassSurface = ({
     setNativeTouch(previous =>
       previous.active ? {...previous, active: false} : previous,
     );
-  }, []);
+    spotlightOpacity.value = withTiming(0, {duration: 380});
+  }, [spotlightOpacity]);
 
   const handleLayout = useCallback((event: any) => {
     surfaceWidth.value = event.nativeEvent.layout.width;
@@ -147,6 +154,12 @@ const LiquidGlassSurface = ({
     opacity: secondOpacity.value,
     transform: [{scale: secondSize.value}],
   }));
+  const spotlightStyle = useAnimatedStyle(() => ({
+    left: touchX.value - 118,
+    top: touchY.value - 118,
+    opacity: spotlightOpacity.value,
+    transform: [{scale: 0.82 + spotlightOpacity.value * 0.18}],
+  }));
 
   return (
     <View
@@ -165,7 +178,7 @@ const LiquidGlassSurface = ({
       <BlurView
         pointerEvents="none"
         tint="dark"
-        intensity={Platform.OS === 'android' ? 34 : 42}
+        intensity={Math.max(0, Math.min(100, blurIntensity))}
         blurMethod={Platform.OS === 'android' ? 'dimezisBlurView' : undefined}
         style={StyleSheet.absoluteFill}
       />
@@ -174,19 +187,32 @@ const LiquidGlassSurface = ({
         colors={
           selected
             ? [
-                'rgba(255,255,255,0.16)',
-                'rgba(255,30,66,0.055)',
+                'rgba(255,255,255,0.21)',
+                'rgba(255,30,66,0.075)',
                 'rgba(255,255,255,0.018)',
               ]
             : [
-                'rgba(255,255,255,0.16)',
-                'rgba(255,255,255,0.045)',
-                'rgba(255,255,255,0.025)',
+                'rgba(255,255,255,0.19)',
+                'rgba(255,255,255,0.055)',
+                'rgba(255,255,255,0.022)',
               ]
         }
         locations={[0, 0.42, 1]}
         start={{x: 0.12, y: 0}}
         end={{x: 0.88, y: 1}}
+        style={StyleSheet.absoluteFill}
+      />
+      <LinearGradient
+        pointerEvents="none"
+        colors={[
+          'rgba(255,255,255,0.13)',
+          'rgba(255,255,255,0.018)',
+          'rgba(255,30,66,0.025)',
+          'rgba(0,0,0,0.035)',
+        ]}
+        locations={[0, 0.34, 0.78, 1]}
+        start={{x: 0.5, y: 0}}
+        end={{x: 0.5, y: 1}}
         style={StyleSheet.absoluteFill}
       />
       {NativeGlassRefraction ? (
@@ -198,6 +224,22 @@ const LiquidGlassSurface = ({
           active={nativeTouch.active}
         />
       ) : null}
+      <Animated.View
+        pointerEvents="none"
+        style={[styles.specularHighlight, spotlightStyle]}>
+        <LinearGradient
+          pointerEvents="none"
+          colors={[
+            'rgba(255,255,255,0.23)',
+            'rgba(255,255,255,0.075)',
+            'rgba(255,255,255,0.005)',
+          ]}
+          locations={[0, 0.42, 1]}
+          start={{x: 0.2, y: 0.12}}
+          end={{x: 0.82, y: 0.9}}
+          style={StyleSheet.absoluteFill}
+        />
+      </Animated.View>
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>
         <Animated.View
           pointerEvents="none"
@@ -223,20 +265,27 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
   },
   idle: {
-    borderColor: 'rgba(255,255,255,0.13)',
-    backgroundColor: 'rgba(255,255,255,0.085)',
+    borderColor: 'rgba(255,255,255,0.19)',
+    backgroundColor: 'rgba(255,255,255,0.065)',
   },
   selected: {
-    borderColor: 'rgba(255,74,101,0.72)',
-    backgroundColor: 'rgba(255,30,66,0.14)',
+    borderColor: 'rgba(255,74,101,0.78)',
+    backgroundColor: 'rgba(255,30,66,0.15)',
     shadowColor: '#FF1E42',
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    shadowOffset: {width: 0, height: 2},
-    elevation: 4,
+    shadowOpacity: 0.22,
+    shadowRadius: 14,
+    shadowOffset: {width: 0, height: 3},
+    elevation: 5,
+  },
+  specularHighlight: {
+    position: 'absolute',
+    width: 236,
+    height: 236,
+    borderRadius: 118,
+    overflow: 'hidden',
   },
   content: {
-    zIndex: 1,
+    zIndex: 2,
     minHeight: 52,
     flexDirection: 'row',
     alignItems: 'center',
@@ -248,8 +297,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     borderRadius: 999,
     borderWidth: 1.25,
-    borderColor: 'rgba(235,248,255,0.78)',
-    backgroundColor: 'rgba(215,238,255,0.045)',
+    borderColor: 'rgba(235,248,255,0.82)',
+    backgroundColor: 'rgba(215,238,255,0.05)',
     shadowColor: '#D8F4FF',
     shadowOpacity: 0.55,
     shadowRadius: 9,
@@ -258,8 +307,8 @@ const styles = StyleSheet.create({
   },
   waterWaveSecond: {
     borderWidth: 0.8,
-    borderColor: 'rgba(255,255,255,0.42)',
-    backgroundColor: 'rgba(255,255,255,0.018)',
+    borderColor: 'rgba(255,255,255,0.48)',
+    backgroundColor: 'rgba(255,255,255,0.02)',
     shadowOpacity: 0.28,
     shadowRadius: 5,
   },
@@ -269,8 +318,9 @@ const styles = StyleSheet.create({
     left: 10,
     right: 10,
     height: StyleSheet.hairlineWidth,
-    backgroundColor: 'rgba(255,255,255,0.48)',
-    opacity: 0.65,
+    backgroundColor: 'rgba(255,255,255,0.62)',
+    opacity: 0.78,
+    zIndex: 1,
   },
   bottomRim: {
     position: 'absolute',
@@ -278,7 +328,8 @@ const styles = StyleSheet.create({
     left: 14,
     right: 14,
     height: StyleSheet.hairlineWidth,
-    backgroundColor: 'rgba(255,255,255,0.11)',
+    backgroundColor: 'rgba(255,255,255,0.17)',
+    zIndex: 1,
   },
 });
 

@@ -27,6 +27,21 @@ const Surface = ({
     highest: colors.surfaceContainerHighest,
   };
 
+  const glassBackgrounds: Record<SurfaceLevel, string> = {
+    lowest: 'rgba(255,255,255,0.035)',
+    low: 'rgba(255,255,255,0.05)',
+    default: 'rgba(255,255,255,0.065)',
+    high: 'rgba(255,255,255,0.082)',
+    highest: 'rgba(255,255,255,0.105)',
+  };
+  const blurIntensities: Record<SurfaceLevel, number> = {
+    lowest: 16,
+    low: 22,
+    default: 28,
+    high: 34,
+    highest: 40,
+  };
+
   // TV keeps its lightweight Material surface. On phones, shared surfaces use
   // the same blurred, rim-lit, touch-reactive material as Vega's glass controls.
   if (isTV) {
@@ -50,9 +65,10 @@ const Surface = ({
   return (
     <LiquidGlassSurface
       {...props}
+      blurIntensity={blurIntensities[level]}
       style={[
         {
-          backgroundColor: 'rgba(255,255,255,0.055)',
+          backgroundColor: glassBackgrounds[level],
           borderRadius: 28,
           borderWidth: outlined ? 1 : StyleSheet.hairlineWidth,
           borderColor: outlined

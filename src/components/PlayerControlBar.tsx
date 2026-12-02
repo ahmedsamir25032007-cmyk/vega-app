@@ -1,5 +1,7 @@
 import {topControlPillStyle} from '../lib/player/topControlPillStyle';
 import React, {useCallback} from 'react';
+import {BlurView} from 'expo-blur';
+import LinearGradient from 'react-native-linear-gradient';
 import {
   ScrollView,
   Text,
@@ -33,6 +35,42 @@ export type PlayerControl = {
 export const PLAYER_CONTROL_COLOR = 'rgba(255,255,255,0.6)';
 const Button = isTV ? TVFocusPressable : TouchableOpacity;
 const BOTTOM_EDGE_PADDING = 12;
+
+const PlayerGlassLayers = () =>
+  isTV ? null : (
+    <>
+      <BlurView
+        pointerEvents="none"
+        tint="dark"
+        intensity={42}
+        style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0}}
+      />
+      <LinearGradient
+        pointerEvents="none"
+        colors={[
+          'rgba(255,255,255,0.17)',
+          'rgba(255,255,255,0.035)',
+          'rgba(255,30,66,0.035)',
+          'rgba(0,0,0,0.08)',
+        ]}
+        locations={[0, 0.38, 0.8, 1]}
+        start={{x: 0.5, y: 0}}
+        end={{x: 0.5, y: 1}}
+        style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0}}
+      />
+      <View
+        pointerEvents="none"
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 12,
+          right: 12,
+          height: 1,
+          backgroundColor: 'rgba(255,255,255,0.46)',
+        }}
+      />
+    </>
+  );
 
 // Match the visible glyphs to the usual 20dp artwork inside a 24dp slot.
 // These fonts have different built-in margins; keep the slot and touch target fixed.
@@ -175,12 +213,15 @@ export default function PlayerControlBar({
     backgroundColor: `rgba(0,0,0,${appearance.backgroundOpacity})`,
     overflow: 'hidden' as const,
     borderRadius: 28 * appearance.scale,
+    borderWidth: isTV ? 0 : 0.8,
+    borderColor: 'rgba(255,255,255,0.2)',
   };
   if (top)
     return (
       <View testID="player-top-control-row" collapsable={false}
         style={[{flexDirection: 'row', alignItems: 'center', gap: 20 * appearance.scale, paddingHorizontal: BOTTOM_EDGE_PADDING}, backgroundStyle,
           {height: 40 * appearance.scale, borderRadius: 20 * appearance.scale}, isTV && {overflow: 'visible'}]}>
+        <PlayerGlassLayers />
         {children}
       </View>
     );
@@ -188,6 +229,7 @@ export default function PlayerControlBar({
     <View
       testID="player-control-row-background"
       style={[backgroundStyle, compact ? {maxWidth: '100%'} : {width: '100%'}]}>
+      <PlayerGlassLayers />
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
