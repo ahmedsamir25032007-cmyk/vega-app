@@ -66,7 +66,9 @@ const ProviderItem = React.memo(
           focusScale={1.08}
           style={{
             flex: 1,
-            backgroundColor: isSelected ? colors.secondaryContainer : '#2A2A2A',
+            backgroundColor: isSelected
+               ? colors.secondaryContainer
+               : isTV ? '#2A2A2A' : 'rgba(255,255,255,0.055)',
             borderColor: isSelected ? colors.primary : '#5A5A5A',
             borderRadius: 20,
             borderWidth: isSelected ? 2 : 1,
@@ -281,8 +283,8 @@ const Settings = ({navigation}: Props) => {
             <View
               style={{
                 alignItems: 'center',
-                backgroundColor: colors.surfaceContainerHighest,
-                borderColor: colors.outlineVariant,
+                backgroundColor: isTV ? colors.surfaceContainerHighest : 'rgba(255,255,255,0.075)',
+                borderColor: isTV ? colors.outlineVariant : 'rgba(255,255,255,0.22)',
                 borderRadius: 24,
                 borderWidth: 1,
                 flexDirection: 'row',
@@ -394,8 +396,8 @@ const Settings = ({navigation}: Props) => {
                     </AppText>
                     <View
                       style={{
-                        backgroundColor: colors.background,
-                        borderColor: colors.outlineVariant,
+                        backgroundColor: isTV ? colors.background : 'rgba(255,255,255,0.045)',
+                        borderColor: isTV ? colors.outlineVariant : 'rgba(255,255,255,0.18)',
                         borderRadius: 24,
                         borderWidth: 1,
                         height: 116,
