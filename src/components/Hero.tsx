@@ -738,13 +738,32 @@ const Hero = memo(
                       <View
                         key={genre}
                         style={{
-                          backgroundColor: 'rgba(32, 28, 28, 0.82)',
-                          borderColor: 'rgba(255,255,255,0.24)',
+                          backgroundColor: isTV
+                            ? 'rgba(32, 28, 28, 0.82)'
+                            : 'rgba(18, 20, 28, 0.42)',
+                          borderColor: isTV
+                            ? 'rgba(255,255,255,0.24)'
+                            : 'rgba(255,255,255,0.30)',
                           borderRadius: 12,
                           borderWidth: 1,
+                          overflow: 'hidden',
                           paddingHorizontal: posterLike ? 8 : 10,
                           paddingVertical: posterLike ? 3 : 6,
                         }}>
+                        {!isTV ? (
+                          <BlurView
+                            pointerEvents="none"
+                            intensity={32}
+                            tint="dark"
+                            style={{
+                              position: 'absolute',
+                              top: 0,
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                            }}
+                          />
+                        ) : null}
                         <AppText
                           role={
                             posterLike
