@@ -1,5 +1,6 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import React, {useEffect, useMemo, useState} from 'react';
+import {BlurView} from 'expo-blur';
 import {
   Keyboard,
   Modal,
@@ -647,14 +648,28 @@ const LibraryCollectionDialog = ({
         />
         <View
           style={{
-            backgroundColor: colors.surfaceContainerHigh,
-            borderColor: colors.outlineVariant,
+            backgroundColor: isTV
+              ? colors.surfaceContainerHigh
+              : 'rgba(17, 19, 27, 0.76)',
+            borderColor: isTV
+              ? colors.outlineVariant
+              : 'rgba(255, 255, 255, 0.20)',
             borderRadius: 28,
-            borderWidth: isTV ? 1 : 0,
+            borderWidth: 1,
             maxHeight: maxDialogHeight,
+            overflow: 'hidden',
             padding: isTV ? 28 : 22,
             width: dialogWidth,
           }}>
+          {!isTV ? (
+            <BlurView
+              pointerEvents="none"
+              tint="dark"
+              intensity={80}
+              blurMethod={Platform.OS === 'android' ? 'dimezisBlurView' : undefined}
+              style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}}
+            />
+          ) : null}
           {view === 'pick' ? renderPicker() : renderEditor()}
         </View>
       </View>
