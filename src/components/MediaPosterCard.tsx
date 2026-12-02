@@ -394,35 +394,66 @@ const MediaPosterCardBase = React.forwardRef<View, MediaPosterCardProps>(
                     />
                   ) : null}
                 </View>
-                <AppText
-                  role="labelMediumEmphasized"
-                  ellipsizeMode="tail"
-                  numberOfLines={1}
+                <View
                   style={{
-                    color: selected
-                      ? colors.onPrimaryContainer
-                      : colors.onSurface,
                     marginTop: selected ? 4 : 7,
                     marginHorizontal: selected ? 4 : 0,
+                    borderRadius: 10,
+                    borderWidth: 0.7,
+                    borderColor: selected
+                      ? 'rgba(255,74,101,0.42)'
+                      : 'rgba(255,255,255,0.16)',
+                    overflow: 'hidden',
                   }}>
-                  {title}
-                </AppText>
-                {subtitle ? (
-                  <AppText
-                    role="labelSmall"
-                    ellipsizeMode="tail"
-                    numberOfLines={1}
+                  {!isTV ? (
+                    <BlurView
+                      pointerEvents="none"
+                      intensity={24}
+                      tint="dark"
+                      style={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                      }}
+                    />
+                  ) : null}
+                  <View
                     style={{
-                      color: selected
-                        ? colors.onPrimaryContainer
-                        : colors.onSurfaceVariant,
-                      marginTop: 1,
-                      marginHorizontal: selected ? 4 : 0,
+                      backgroundColor: selected
+                        ? 'rgba(255,30,66,0.12)'
+                        : 'rgba(255,255,255,0.045)',
+                      paddingHorizontal: 8,
+                      paddingVertical: 5,
                     }}>
-                    {subtitle}
-                  </AppText>
-                ) : null}
-              </>
+                    <AppText
+                      role="labelMediumEmphasized"
+                      ellipsizeMode="tail"
+                      numberOfLines={1}
+                      style={{
+                        color: selected
+                          ? colors.onPrimaryContainer
+                          : colors.onSurface,
+                      }}>
+                      {title}
+                    </AppText>
+                    {subtitle ? (
+                      <AppText
+                        role="labelSmall"
+                        ellipsizeMode="tail"
+                        numberOfLines={1}
+                        style={{
+                          color: selected
+                            ? colors.onPrimaryContainer
+                            : colors.onSurfaceVariant,
+                          marginTop: 1,
+                        }}>
+                        {subtitle}
+                      </AppText>
+                    ) : null}
+                  </View>
+                </View>
             );
           }}
         </PosterTouchable>
