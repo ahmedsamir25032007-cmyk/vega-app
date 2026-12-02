@@ -5,6 +5,7 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import {TVFocusable, TVFocusGuide} from './tv';
 import {PlayerControl, PlayerControlIcon} from './PlayerControlBar';
 import {PlayerControlStyle} from '../lib/player/controlStyle';
+import {isTV} from '../lib/tv';
 
 export default function PlayerMoreMenu({
   controls,
@@ -43,19 +44,21 @@ export default function PlayerMoreMenu({
             maxWidth: 440,
             maxHeight: '90%',
             padding: 14,
-            backgroundColor: 'rgba(19, 21, 29, 0.76)',
-            borderRadius: 24,
-            borderWidth: 1,
+            backgroundColor: isTV ? '#171717' : 'rgba(19, 21, 29, 0.76)',
+            borderRadius: isTV ? 20 : 24,
+            borderWidth: isTV ? 0 : 1,
             borderColor: 'rgba(255, 255, 255, 0.20)',
             overflow: 'hidden',
           }}>
-          <BlurView
-            pointerEvents="none"
-            tint="dark"
-            intensity={82}
-            blurMethod={Platform.OS === 'android' ? 'dimezisBlurView' : undefined}
-            style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}}
-          />
+          {!isTV ? (
+            <BlurView
+              pointerEvents="none"
+              tint="dark"
+              intensity={82}
+              blurMethod={Platform.OS === 'android' ? 'dimezisBlurView' : undefined}
+              style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}}
+            />
+          ) : null}
           <View
             style={{
               flexDirection: 'row',
