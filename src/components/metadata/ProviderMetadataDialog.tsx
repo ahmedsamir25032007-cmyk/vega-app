@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {BlurView} from 'expo-blur';
 import {
   KeyboardAvoidingView,
   Modal,
@@ -137,14 +138,28 @@ export default function ProviderMetadataDialog({
               top: isTV ? 90 : insets.top + 60,
               width: metadata ? 232 : 192,
               paddingVertical: 8,
-              borderRadius: 16,
-              backgroundColor: colors.surfaceContainerHigh,
+              borderRadius: 18,
+              backgroundColor: isTV
+                ? colors.surfaceContainerHigh
+                : 'rgba(18, 20, 28, 0.78)',
+              borderWidth: isTV ? 0 : 1,
+              borderColor: 'rgba(255, 255, 255, 0.20)',
+              overflow: 'hidden',
               elevation: 8,
               shadowColor: '#000',
               shadowOpacity: 0.2,
               shadowRadius: 12,
               shadowOffset: {width: 0, height: 4},
             }}>
+            {!isTV ? (
+              <BlurView
+                pointerEvents="none"
+                tint="dark"
+                intensity={80}
+                blurMethod={Platform.OS === 'android' ? 'dimezisBlurView' : undefined}
+                style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}}
+              />
+            ) : null}
             <TVFocusable
               hasTVPreferredFocus={isTV}
               borderRadius={10}
