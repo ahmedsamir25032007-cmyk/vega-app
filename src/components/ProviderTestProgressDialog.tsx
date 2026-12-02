@@ -143,7 +143,11 @@ const ProviderTestProgressDialog = ({
               testID={`provider-test-step-${stage}-${status}`}
               className="h-11 flex-row items-center px-3"
               style={{
-                backgroundColor: colors.surfaceContainerHighest,
+                backgroundColor: isTV
+                  ? colors.surfaceContainerHighest
+                  : 'rgba(255, 255, 255, 0.055)',
+                borderColor: isTV ? 'transparent' : 'rgba(255, 255, 255, 0.10)',
+                borderWidth: 1,
                 borderRadius: 14,
               }}>
               <View className="mr-3 h-7 w-7 items-center justify-center">
