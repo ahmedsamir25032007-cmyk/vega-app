@@ -28,7 +28,6 @@ const MaterialDialogSurface = ({
   onDismiss,
   style,
 }: MaterialDialogSurfaceProps) => {
-  const colors = useM3Colors();
   const hostTheme = useM3HostTheme();
   const dialogFocusRef = useRef<React.ElementRef<typeof TVFocusGuideView>>(null);
 
