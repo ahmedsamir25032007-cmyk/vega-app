@@ -94,7 +94,7 @@ const PlayerMenuRow = React.forwardRef<View, PlayerMenuRowProps>(({
         className="mx-1 my-1 min-h-12 flex-row items-center rounded-xl px-3 py-2.5"
         style={{
           backgroundColor: selected
-            ? 'rgba(255,255,255,0.11)'
+            ? 'rgba(90,150,255,0.20)'
             : 'rgba(255,255,255,0.045)',
           borderWidth: 1,
           borderColor: selected ? accentColor : 'rgba(255,255,255,0.07)',
