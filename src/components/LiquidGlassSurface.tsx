@@ -51,6 +51,11 @@ const LiquidGlassSurface = ({
   blurIntensity = Platform.OS === 'android' ? 38 : 48,
   style,
   contentStyle,
+  onTouchStart,
+  onTouchMove,
+  onTouchEnd,
+  onTouchCancel,
+  onLayout,
   ...viewProps
 }: LiquidGlassSurfaceProps) => {
   const [nativeTouch, setNativeTouch] = useState({
