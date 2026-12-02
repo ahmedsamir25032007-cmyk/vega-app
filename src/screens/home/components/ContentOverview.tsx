@@ -361,9 +361,30 @@ const ContentOverview = ({
             <View
               style={{
                 alignItems: 'baseline',
+                backgroundColor: isTV ? 'transparent' : 'rgba(18,20,28,0.50)',
+                borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.20)',
+                borderRadius: 14,
+                borderWidth: isTV ? 0 : 0.8,
                 flexDirection: 'row',
+                overflow: 'hidden',
                 paddingBottom: 4,
+                paddingHorizontal: isTV ? 0 : 10,
+                paddingTop: isTV ? 0 : 4,
               }}>
+              {!isTV ? (
+                <BlurView
+                  pointerEvents="none"
+                  intensity={26}
+                  tint="dark"
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                  }}
+                />
+              ) : null}
               <AppText
                 role="headlineMediumEmphasized"
                 style={{color: colors.onBackground}}>
