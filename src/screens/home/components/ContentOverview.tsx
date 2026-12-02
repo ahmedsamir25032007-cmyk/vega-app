@@ -116,12 +116,31 @@ const InfoAction = ({
       onPress={onPress}
       style={{
         alignItems: 'center',
+        backgroundColor: isTV ? 'transparent' : 'rgba(255,255,255,0.045)',
+        borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.14)',
+        borderRadius: 14,
+        borderWidth: isTV ? 0 : 0.8,
         flex: 1,
         justifyContent: 'flex-start',
         minHeight: 76,
+        overflow: 'hidden',
         paddingHorizontal: 4,
         paddingVertical: 8,
       }}>
+      {!isTV ? (
+        <BlurView
+          pointerEvents="none"
+          intensity={24}
+          tint="dark"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+          }}
+        />
+      ) : null}
       <MaterialCommunityIcons name={icon} size={30} color={colors.primary} />
       <AppText
         role="labelMediumEmphasized"
