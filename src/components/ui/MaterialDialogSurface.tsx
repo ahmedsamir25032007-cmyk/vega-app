@@ -9,7 +9,8 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import {useM3Colors, useM3HostTheme} from '../../theme/M3PaletteContext';
+import {useM3HostTheme} from '../../theme/M3PaletteContext';
+import LiquidGlassSurface from '../LiquidGlassSurface';
 import {isTV} from '../../lib/tv';
 
 interface MaterialDialogSurfaceProps {
@@ -110,20 +111,25 @@ const MaterialDialogSurface = ({
             }
           }}>
           <RNHostView matchContents>
-            <View
+            <LiquidGlassSurface
               style={[
                 {
-                  backgroundColor: colors.surfaceContainerHigh,
                   borderRadius: 28,
                   maxWidth: 420,
-                  overflow: 'hidden',
-                  padding: 24,
                   width: 340,
                 },
                 style,
-              ]}>
+              ]}
+              contentStyle={{
+                minHeight: 0,
+                flexDirection: 'column',
+                alignItems: 'stretch',
+                justifyContent: 'flex-start',
+                paddingHorizontal: 24,
+                paddingVertical: 24,
+              }}>
               {children}
-            </View>
+            </LiquidGlassSurface>
           </RNHostView>
         </BasicAlertDialog>
       </Host>
