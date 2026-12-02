@@ -5,6 +5,7 @@ import Text from '../../../components/ui/Text';
 import {TVFocusable, TVFocusGuide} from '../../../components/tv';
 import MaterialDialogSurface from '../../../components/ui/MaterialDialogSurface';
 import type {ProviderSource} from '../../../lib/storage/extensionStorage';
+import {isTV} from '../../../lib/tv';
 import {sourceTokenStorage} from '../../../lib/storage/sourceTokenStorage';
 import {useM3Colors} from '../../../theme/M3PaletteContext';
 
@@ -75,10 +76,16 @@ export const SourcePickerModal: React.FC<SourcePickerModalProps> = ({
               key={source.author}
               className="mb-2 flex-row items-center border px-3 py-3"
               style={{
-                backgroundColor: colors.surfaceContainerHighest,
+                backgroundColor: isTV
+                  ? colors.surfaceContainerHighest
+                  : isSelected
+                    ? 'rgba(90, 150, 255, 0.20)'
+                    : 'rgba(255, 255, 255, 0.045)',
                 borderColor: isSelected
                   ? colors.primary
-                  : colors.outlineVariant,
+                  : isTV
+                    ? colors.outlineVariant
+                    : 'rgba(255, 255, 255, 0.10)',
                 borderRadius: 16,
                 borderWidth: isSelected ? 2 : 1,
               }}>
