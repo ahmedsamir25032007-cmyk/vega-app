@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, Linking, View } from 'react-native';
+import { BlurView } from 'expo-blur';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import AppText from '../../../../components/ui/Text';
 import { useM3Colors } from '../../../../theme/M3PaletteContext';
@@ -41,13 +42,16 @@ export const CastPage: React.FC<CastPageProps> = ({ data, onInteract }) => {
                 }
               }}
               style={{
-                backgroundColor: colors.surfaceContainerLow,
+                backgroundColor: isTV ? colors.surfaceContainerLow : 'rgba(18,20,28,0.62)',
+                borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.16)',
+                borderWidth: isTV ? 0 : 1,
                 borderRadius: 22,
                 flexBasis: isTV ? undefined : '47%',
                 flexGrow: isTV ? 0 : 1,
                 overflow: 'hidden',
                 width: isTV ? 170 : undefined,
               }}>
+              {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={24} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
               {image ? (
                 <Image
                   source={{ uri: image }}
