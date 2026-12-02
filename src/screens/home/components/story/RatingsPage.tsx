@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
+import { BlurView } from 'expo-blur';
+import { isTV } from '../../../../lib/tv/constants';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import AppText from '../../../../components/ui/Text';
 import { useM3Colors } from '../../../../theme/M3PaletteContext';
@@ -29,11 +31,12 @@ export const RatingsPage: React.FC<RatingsPageProps> = ({
       {/* Ratings & Histogram Card */}
       <View
         style={{
-          backgroundColor: colors.surfaceContainerLow,
-          borderColor: colors.outlineVariant,
+          backgroundColor: isTV ? colors.surfaceContainerLow : 'rgba(18,20,28,0.58)',
+          borderColor: isTV ? colors.outlineVariant : 'rgba(255,255,255,0.16)',
           borderRadius: 22,
           borderWidth: 1,
           marginBottom: 16,
+          overflow: 'hidden',
           padding: 18,
         }}>
         {/* Rating summary: Big Star + Score + Votes */}
@@ -131,11 +134,12 @@ export const RatingsPage: React.FC<RatingsPageProps> = ({
       {data.featuredReview ? (
         <View
           style={{
-            backgroundColor: colors.surfaceContainerLow,
-            borderColor: colors.outlineVariant,
+            backgroundColor: isTV ? colors.surfaceContainerLow : 'rgba(18,20,28,0.58)',
+            borderColor: isTV ? colors.outlineVariant : 'rgba(255,255,255,0.16)',
             borderRadius: 22,
             borderWidth: 1,
             gap: 10,
+            overflow: 'hidden',
             padding: 18,
           }}>
           <AppText
