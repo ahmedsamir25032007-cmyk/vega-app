@@ -1,5 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useState } from 'react';
+import { BlurView } from 'expo-blur';
 import {
   ActivityIndicator,
   Animated,
@@ -506,14 +507,26 @@ export const ProviderSettingsModal: React.FC<ProviderSettingsModalProps> = ({
           <Animated.View
             style={{
               transform: [{ translateY: sheetOffset }],
-              backgroundColor: colors.surfaceContainer,
+              backgroundColor: isTV ? colors.surfaceContainer : 'rgba(15, 17, 24, 0.76)',
+              borderColor: isTV ? 'transparent' : 'rgba(255, 255, 255, 0.24)',
               borderTopLeftRadius: 28,
               borderTopRightRadius: 28,
+              borderTopWidth: isTV ? 0 : 1,
               maxHeight: sheetMaxHeight,
+              overflow: 'hidden',
               paddingBottom: keyboardHeight > 0 ? 12 : insets.bottom + 12,
               paddingHorizontal: 16,
               paddingTop: isTV ? 20 : 10,
             }}>
+            {!isTV ? (
+              <BlurView
+                pointerEvents="none"
+                tint="dark"
+                intensity={82}
+                blurMethod={Platform.OS === 'android' ? 'dimezisBlurView' : undefined}
+                style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}}
+              />
+            ) : null}
             {!isTV ? (
               <View
                 style={{
