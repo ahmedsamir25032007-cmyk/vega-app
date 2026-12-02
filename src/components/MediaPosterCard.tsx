@@ -405,7 +405,7 @@ const MediaPosterCardBase = React.forwardRef<View, MediaPosterCardProps>(
                       : 'rgba(255,255,255,0.16)',
                     overflow: 'hidden',
                   }}>
-                  {!isTV ? (
+                  {!isTV && (activeFocused || selected) ? (
                     <BlurView
                       pointerEvents="none"
                       intensity={24}
