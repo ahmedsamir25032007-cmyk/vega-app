@@ -2,6 +2,7 @@ import React from 'react';
 import {View} from 'react-native';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import {useM3Colors} from '../../theme/M3PaletteContext';
+import {isTV} from '../../lib/tv';
 import {TVFocusable} from '../tv';
 import MaterialDialogSurface from './MaterialDialogSurface';
 import AppText from './Text';
@@ -47,7 +48,13 @@ export default function SettingsChoiceDialog<T extends string>({
                 gap: 12,
                 padding: 12,
                 borderRadius: 12,
-                backgroundColor: checked ? colors.secondaryContainer : colors.surfaceContainerHighest,
+                backgroundColor: isTV
+                  ? checked ? colors.secondaryContainer : colors.surfaceContainerHighest
+                  : checked ? 'rgba(80, 110, 150, 0.28)' : 'rgba(255, 255, 255, 0.045)',
+                borderWidth: 1,
+                borderColor: checked
+                  ? isTV ? colors.primary : 'rgba(180, 215, 255, 0.42)'
+                  : isTV ? 'transparent' : 'rgba(255, 255, 255, 0.10)',
               }}>
               <MaterialIcons
                 name={checked ? 'radio-button-checked' : 'radio-button-unchecked'}
