@@ -245,13 +245,19 @@ const MediaPosterCardBase = React.forwardRef<View, MediaPosterCardProps>(
               <>
                 <View
                   style={{
-                    backgroundColor: colors.surfaceContainerHigh,
+                    backgroundColor: isTV
+                      ? colors.surfaceContainerHigh
+                      : 'rgba(255,255,255,0.035)',
                     borderRadius: activeBorderRadius,
                     overflow: 'hidden',
                     width: selected ? width - 8 : width,
                     position: 'relative',
-                    borderWidth: selected ? 2 : 0,
-                    borderColor: selected ? colors.primary : 'transparent',
+                    borderWidth: selected ? 2 : isTV ? 0 : 0.8,
+                    borderColor: selected
+                      ? colors.primary
+                      : isTV
+                        ? 'transparent'
+                        : 'rgba(255,255,255,0.16)',
                   }}>
                   {badge != null ? (
                     <View
