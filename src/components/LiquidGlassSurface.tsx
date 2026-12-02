@@ -29,7 +29,7 @@ const NativeGlassRefraction =
     ? requireNativeComponent<GlassRefractionNativeProps>('VegaGlassRefraction')
     : null;
 
-interface LiquidGlassSurfaceProps {
+interface LiquidGlassSurfaceProps extends Omit<ViewProps, 'style'> {
   children: ReactNode;
   selected?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -48,6 +48,7 @@ const LiquidGlassSurface = ({
   selected = false,
   style,
   contentStyle,
+  ...viewProps,
 }: LiquidGlassSurfaceProps) => {
   const [nativeTouch, setNativeTouch] = useState({
     x: 0,
@@ -149,6 +150,7 @@ const LiquidGlassSurface = ({
 
   return (
     <View
+      {...viewProps}
       style={[
         styles.surface,
         selected ? styles.selected : styles.idle,
