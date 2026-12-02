@@ -5,6 +5,7 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import React, {useEffect, useMemo, useState} from 'react';
 import {Image, Linking, View, findNodeHandle, useWindowDimensions} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
+import {BlurView} from 'expo-blur';
 import {useM3Colors} from '../../../theme/M3PaletteContext';
 import SkeletonLoader from '../../../components/Skeleton';
 import AppText from '../../../components/ui/Text';
@@ -142,11 +143,28 @@ const CompactChip = ({label}: {label: string}) => {
   return (
     <View
       style={{
-        backgroundColor: '#171717',
+        backgroundColor: isTV ? '#171717' : 'rgba(18,20,28,0.48)',
+        borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.22)',
         borderRadius: 8,
+        borderWidth: isTV ? 0 : 0.8,
+        overflow: 'hidden',
         paddingHorizontal: 9,
         paddingVertical: 5,
       }}>
+      {!isTV ? (
+        <BlurView
+          pointerEvents="none"
+          intensity={28}
+          tint="dark"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+          }}
+        />
+      ) : null}
       <AppText role="labelMediumEmphasized" style={{color: colors.primary}}>
         {label}
       </AppText>
