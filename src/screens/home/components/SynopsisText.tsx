@@ -1,5 +1,6 @@
 import React from 'react';
 import {View} from 'react-native';
+import {BlurView} from 'expo-blur';
 import AppText from '../../../components/ui/Text';
 import {TVFocusable} from '../../../components/tv';
 import {isTV} from '../../../lib/tv';
@@ -43,5 +44,32 @@ export default function SynopsisText({synopsis, expanded, onToggle}: {
       style={{marginTop: 10}}>
       {content}
     </TVFocusable>
-  ) : <View style={{marginTop: 10}}>{content}</View>;
+  ) : isTV ? (
+    <View style={{marginTop: 10}}>{content}</View>
+  ) : (
+    <View
+      style={{
+        backgroundColor: 'rgba(18,20,28,0.38)',
+        borderColor: 'rgba(255,255,255,0.16)',
+        borderRadius: 14,
+        borderWidth: 0.8,
+        marginTop: 10,
+        overflow: 'hidden',
+        padding: 12,
+      }}>
+      <BlurView
+        pointerEvents="none"
+        intensity={22}
+        tint="dark"
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+        }}
+      />
+      {content}
+    </View>
+  );
 }
