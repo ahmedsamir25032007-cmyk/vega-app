@@ -1071,11 +1071,15 @@ const DownloadBottomSheet = ({
             />
           )}
           backgroundStyle={{
-            backgroundColor: colors.surfaceContainerLow,
-            borderTopColor: 'rgba(255, 255, 255, 0.24)',
+            backgroundColor: isTV
+              ? colors.surfaceContainerLow
+              : 'rgba(18, 20, 28, 0.86)',
+            borderColor: 'rgba(255, 255, 255, 0.20)',
             borderTopLeftRadius: 28,
             borderTopRightRadius: 28,
             borderTopWidth: 1,
+            borderLeftWidth: isTV ? 0 : 1,
+            borderRightWidth: isTV ? 0 : 1,
           }}
           handleIndicatorStyle={{
             backgroundColor: 'rgba(255, 255, 255, 0.58)',
@@ -1094,7 +1098,9 @@ const DownloadBottomSheet = ({
             trapFocusUp={isTV}
             trapFocusDown={isTV}
             style={{
-              backgroundColor: colors.surfaceContainerLow,
+              backgroundColor: isTV
+                ? colors.surfaceContainerLow
+                : 'rgba(18, 20, 28, 0.86)',
               // Height of the 85% snap point minus the 24 px handle.
               ...(sheetContainerHeight > 0
                 ? {height: sheetContainerHeight * 0.85 - 24}
