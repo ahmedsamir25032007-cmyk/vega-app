@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - feature/hybrid-glass-provider
+      - feature/vega-full-liquid-glass
 
 permissions:
   contents: read
