@@ -7,6 +7,7 @@ import {SearchStackParamList, TabStackParamList} from '../App';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import {MMKV} from '../lib/Mmkv';
 import ScreenSafeArea from '../components/ui/ScreenSafeArea';
+import Surface from '../components/ui/Surface';
 import Animated, {FadeInDown} from 'react-native-reanimated';
 import {searchOMDB} from '../lib/services/omdb';
 import {OMDBResult} from '../types/omdb';
@@ -36,6 +37,7 @@ const SearchResultItem = memo(
 
     return (
       <View style={{paddingHorizontal: 16, paddingVertical: 5}}>
+        <Surface level="low" style={{borderRadius: 20}}>
         <TVFocusable
           onPress={handlePress}
           borderRadius={20}
@@ -47,7 +49,7 @@ const SearchResultItem = memo(
           accessibilityRole="button"
           accessibilityLabel={`Search result: ${item.Title}`}
           style={{
-            backgroundColor: colors.surfaceContainerLow,
+            backgroundColor: isTV ? colors.surfaceContainerLow : 'transparent',
             borderRadius: 20,
             padding: 14,
           }}>
@@ -87,6 +89,7 @@ const SearchResultItem = memo(
             />
           </View>
         </TVFocusable>
+        </Surface>
       </View>
     );
   },
