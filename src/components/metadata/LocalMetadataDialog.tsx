@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {BlurView} from 'expo-blur';
 import {
   KeyboardAvoidingView,
   Modal,
@@ -95,10 +96,24 @@ export default function LocalMetadataDialog({
               top: isTV ? 90 : insets.top + 60,
               width: 232,
               paddingVertical: 8,
-              borderRadius: 16,
-              backgroundColor: colors.surfaceContainerHigh,
+              borderRadius: 18,
+              backgroundColor: isTV
+                ? colors.surfaceContainerHigh
+                : 'rgba(18, 20, 28, 0.78)',
+              borderWidth: isTV ? 0 : 1,
+              borderColor: 'rgba(255, 255, 255, 0.20)',
+              overflow: 'hidden',
               elevation: 8,
             }}>
+            {!isTV ? (
+              <BlurView
+                pointerEvents="none"
+                tint="dark"
+                intensity={80}
+                blurMethod={Platform.OS === 'android' ? 'dimezisBlurView' : undefined}
+                style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}}
+              />
+            ) : null}
             <TVFocusable
               hasTVPreferredFocus={isTV}
               accessibilityRole="button"
@@ -122,7 +137,7 @@ export default function LocalMetadataDialog({
               }}
               style={{minHeight: 48, paddingHorizontal: 16, justifyContent: 'center'}}>
               <AppText style={{color: colors.onSurface}}>
-                {rescanning ? 'Rescanning…' : 'Rescan folder'}
+                {rescanning ? 'Rescanningâ€¦' : 'Rescan folder'}
               </AppText>
             </TVFocusable>}
             {title.metadata && (
