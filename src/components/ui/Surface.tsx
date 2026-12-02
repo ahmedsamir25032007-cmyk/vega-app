@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, ViewProps} from 'react-native';
+import {StyleSheet, View, ViewProps} from 'react-native';
 import {useM3Colors} from '../../theme/M3PaletteContext';
 import {isTV} from '../../lib/tv';
 import LiquidGlassSurface from '../LiquidGlassSurface';
@@ -54,7 +54,7 @@ const Surface = ({
         {
           backgroundColor: 'rgba(255,255,255,0.055)',
           borderRadius: 28,
-          borderWidth: outlined ? 1 : 0.5,
+          borderWidth: outlined ? 1 : StyleSheet.hairlineWidth,
           borderColor: outlined
             ? 'rgba(255,255,255,0.28)'
             : 'rgba(255,255,255,0.16)',
