@@ -57,6 +57,7 @@ export const BoxOfficePage: React.FC<BoxOfficePageProps> = ({ data }) => {
           overflow: 'hidden',
           padding: 18,
         }}>
+        {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={30} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
         {stats.map(item => {
           const pct =
             maxValue > 0 && item.value
