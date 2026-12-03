@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Linking, View } from 'react-native';
+import { BlurView } from 'expo-blur';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { WebView } from 'react-native-webview';
 import AppText from '../../../../components/ui/Text';
@@ -7,6 +8,7 @@ import { useM3Colors } from '../../../../theme/M3PaletteContext';
 import type { TmdbStoryData } from '../../../../lib/hooks/useTmdbStory';
 import { TVFocusable } from '../../../../components/tv';
 import { SectionHeading } from './storyUtils';
+import { isTV } from '../../../../lib/tv/constants';
 
 interface TrailerPageProps {
   active: boolean;
@@ -118,14 +120,16 @@ export const TrailerPage: React.FC<TrailerPageProps> = ({
               }}
               style={{
                 alignItems: 'center',
-                backgroundColor: colors.surfaceContainerHigh,
-                borderColor: colors.outlineVariant,
+                backgroundColor: isTV ? colors.surfaceContainerHigh : 'rgba(18,20,28,0.62)',
+                borderColor: isTV ? colors.outlineVariant : 'rgba(255,255,255,0.18)',
                 borderRadius: 20,
                 borderWidth: 1,
+                overflow: 'hidden',
                 height: 36,
                 justifyContent: 'center',
                 width: 36,
               }}>
+              {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={26} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
               <MaterialCommunityIcons
                 name="chevron-left"
                 size={22}
@@ -151,6 +155,7 @@ export const TrailerPage: React.FC<TrailerPageProps> = ({
                 justifyContent: 'center',
                 width: 36,
               }}>
+              {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={26} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
               <MaterialCommunityIcons
                 name="chevron-right"
                 size={22}
@@ -166,7 +171,7 @@ export const TrailerPage: React.FC<TrailerPageProps> = ({
         style={{
           aspectRatio: 16 / 9,
           backgroundColor: '#000000',
-          borderColor: colors.outlineVariant,
+          borderColor: isTV ? colors.outlineVariant : 'rgba(255,255,255,0.22)',
           borderRadius: 24,
           borderWidth: 1,
           overflow: 'hidden',
@@ -223,15 +228,17 @@ export const TrailerPage: React.FC<TrailerPageProps> = ({
             }}
             style={{
               alignItems: 'center',
-              backgroundColor: colors.surfaceContainerHigh,
-              borderColor: colors.outlineVariant,
+              backgroundColor: isTV ? colors.surfaceContainerHigh : 'rgba(18,20,28,0.62)',
+              borderColor: isTV ? colors.outlineVariant : 'rgba(255,255,255,0.18)',
               borderRadius: 22,
               borderWidth: 1,
+              overflow: 'hidden',
               flexDirection: 'row',
               gap: 10,
               paddingHorizontal: 22,
               paddingVertical: 14,
             }}>
+            {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={26} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
             <MaterialCommunityIcons
               name={activeVideo?.youtubeKey ? 'youtube' : 'play-circle-outline'}
               size={22}
