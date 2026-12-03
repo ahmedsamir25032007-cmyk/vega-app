@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {Image, Text, View} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
+import {BlurView} from 'expo-blur';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useM3Colors} from '../../../theme/M3PaletteContext';
@@ -103,14 +104,18 @@ export default function DetailsHero({
           onPress={onBack}
           style={{
             alignItems: 'center',
-            backgroundColor: 'rgba(23,23,23,0.88)',
+            backgroundColor: isTV ? 'rgba(23,23,23,0.88)' : 'rgba(18,20,28,0.68)',
+            borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.2)',
             borderRadius: 18,
+            borderWidth: isTV ? 0 : 1,
+            overflow: 'hidden',
             height: 48,
             justifyContent: 'center',
             marginLeft: isTV ? 24 : 20,
             marginTop: isTV ? 24 : insets.top + 12,
             width: 48,
           }}>
+          {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={30} style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}} /> : null}
           <MaterialCommunityIcons
             name="arrow-left"
             size={26}
@@ -135,7 +140,8 @@ export default function DetailsHero({
 
       {synopsis ? (
         <View className="bg-black px-5 pt-3">
-          <View className="mb-7">
+          <View className="mb-7" style={{backgroundColor: isTV ? 'transparent' : 'rgba(18,20,28,0.56)', borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.14)', borderRadius: 18, borderWidth: isTV ? 0 : 1, overflow: 'hidden', padding: isTV ? 0 : 14}}>
+            {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={24} style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}} /> : null}
             <Text
               className="mb-2 text-xl font-bold"
               style={{color: colors.onBackground}}>
