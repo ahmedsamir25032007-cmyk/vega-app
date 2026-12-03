@@ -1,5 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
+import { BlurView } from 'expo-blur';
+import { isTV } from '../../../../lib/tv/constants';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Host, LoadingIndicator } from '@expo/ui/jetpack-compose';
 import { size as indicatorSize } from '@expo/ui/jetpack-compose/modifiers';
@@ -39,6 +41,8 @@ export const StoryFallbackView: React.FC<StoryFallbackViewProps> = ({
         </Host>
       ) : (
         <>
+          <View style={{ alignItems: 'center', backgroundColor: isTV ? 'transparent' : 'rgba(18,20,28,0.62)', borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.16)', borderRadius: 24, borderWidth: isTV ? 0 : 1, maxWidth: 420, overflow: 'hidden', padding: 24, width: '100%' }}>
+          {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={28} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
           <MaterialCommunityIcons
             name="book-alert-outline"
             size={54}
@@ -80,6 +84,7 @@ export const StoryFallbackView: React.FC<StoryFallbackViewProps> = ({
               Try again
             </AppText>
           </TVFocusable>
+          </View>
         </>
       )}
     </View>
