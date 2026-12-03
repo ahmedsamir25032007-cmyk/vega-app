@@ -1,5 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
+import { BlurView } from 'expo-blur';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import AppText from '../../../../components/ui/Text';
 import { TVFocusable } from '../../../../components/tv';
@@ -63,14 +64,20 @@ export const StoryControls: React.FC<StoryControlsProps> = ({
         onPress={onClose}
         style={{
           alignItems: 'center',
+          backgroundColor: isTV ? 'transparent' : 'rgba(18,20,28,0.62)',
+          borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.18)',
+          borderRadius: 24,
+          borderWidth: isTV ? 0 : 1,
           height: 48,
           justifyContent: 'center',
           position: 'absolute',
           right: 10,
           top: insetsTop - 1,
           width: 48,
+          overflow: 'hidden',
           zIndex: 100,
         }}>
+        {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={28} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
         <MaterialCommunityIcons
           name="close"
           size={34}
