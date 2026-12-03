@@ -115,7 +115,9 @@ function ImportReview({
         </View>
         <View
           style={{
-            backgroundColor: colors.surfaceContainer,
+            backgroundColor: isTV ? colors.surfaceContainer : 'rgba(18,20,28,0.62)',
+            borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.16)',
+            borderWidth: isTV ? 0 : 1,
             padding: 18,
             borderRadius: 20,
             gap: 16,
@@ -181,7 +183,9 @@ function ImportReview({
             gap: 16,
             padding: 16,
             borderRadius: 20,
-            backgroundColor: colors.surfaceContainer,
+            borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.16)',
+            borderWidth: isTV ? 0 : 1,
+            backgroundColor: isTV ? colors.surfaceContainer : 'rgba(18,20,28,0.62)',
           }}>
           <View style={{flex: 1, gap: 4}}>
             <AppText role="titleMedium" style={{color: colors.onSurface}}>
@@ -448,7 +452,9 @@ export default function LocalContent({
             </AppText>
             <View
               style={{
-                backgroundColor: colors.surfaceContainer,
+                backgroundColor: isTV ? colors.surfaceContainer : 'rgba(18,20,28,0.62)',
+                borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.16)',
+                borderWidth: isTV ? 0 : 1,
                 borderRadius: 24,
                 padding: 20,
                 gap: 12,
