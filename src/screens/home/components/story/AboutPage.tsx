@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Image, View } from 'react-native';
+import { BlurView } from 'expo-blur';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import AppText from '../../../../components/ui/Text';
 import { useM3Colors } from '../../../../theme/M3PaletteContext';
@@ -108,15 +109,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <View
             style={{
               alignItems: 'center',
-              backgroundColor: colors.surfaceContainerHigh,
-              borderColor: colors.outlineVariant,
+              backgroundColor: isTV ? colors.surfaceContainerHigh : 'rgba(18,20,28,0.62)',
+              borderColor: isTV ? colors.outlineVariant : 'rgba(255,255,255,0.18)',
               borderRadius: 12,
               borderWidth: 1,
               flexDirection: 'row',
+              overflow: 'hidden',
               gap: 4,
               paddingHorizontal: 10,
               paddingVertical: 5,
             }}>
+            {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={24} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
             <MaterialCommunityIcons
               name="pound"
               size={16}
@@ -142,6 +145,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               paddingHorizontal: 10,
               paddingVertical: 5,
             }}>
+            {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={24} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
             <MaterialCommunityIcons
               name="trending-up"
               size={16}
@@ -157,15 +161,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </View>
       <View style={{ marginTop: 34 }}>
         <SectionHeading icon="movie-open-outline" title="What's it about" />
-        <AppText
-          role="titleLarge"
-          style={{
-            color: colors.onSurfaceVariant,
-            fontSize: 20,
-            lineHeight: 30,
-          }}>
-          {data.overview || fallbackOverview || 'No overview is available.'}
-        </AppText>
+        <View style={{ backgroundColor: isTV ? 'transparent' : 'rgba(18,20,28,0.58)', borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.14)', borderWidth: isTV ? 0 : 1, borderRadius: 18, overflow: 'hidden', padding: isTV ? 0 : 16 }}>
+          {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={26} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
+          <AppText role="titleLarge" style={{ color: colors.onSurfaceVariant, fontSize: 20, lineHeight: 30 }}>
+            {data.overview || fallbackOverview || 'No overview is available.'}
+          </AppText>
+        </View>
       </View>
     </>
   );
