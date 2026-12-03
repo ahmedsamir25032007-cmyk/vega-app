@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, View } from 'react-native';
+import { BlurView } from 'expo-blur';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import AppText from '../../../../components/ui/Text';
 import { useM3Colors } from '../../../../theme/M3PaletteContext';
@@ -8,6 +9,7 @@ import type {
   TmdbStoryData,
 } from '../../../../lib/hooks/useTmdbStory';
 import { getTmdbImage, SectionHeading } from './storyUtils';
+import { isTV } from '../../../../lib/tv/constants';
 
 interface CollectionPageProps {
   data: TmdbStoryData;
@@ -21,13 +23,16 @@ const CollectionRow = ({ item }: { item: TmdbStoryCollectionItem }) => {
     <View
       style={{
         alignItems: 'center',
-        backgroundColor: colors.surfaceContainerLow,
+        backgroundColor: isTV ? colors.surfaceContainerLow : 'rgba(18,20,28,0.62)',
+        borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.16)',
+        borderWidth: isTV ? 0 : 1,
         borderRadius: 22,
         flexDirection: 'row',
         marginBottom: 12,
         minHeight: 118,
         overflow: 'hidden',
       }}>
+      {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={24} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
       {image ? (
         <Image
           source={{ uri: image }}
