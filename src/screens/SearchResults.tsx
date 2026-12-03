@@ -1,4 +1,5 @@
 import {Pressable, ScrollView, View, TextInput, StyleSheet} from 'react-native';
+import { BlurView } from 'expo-blur';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import Slider from '../components/Slider';
 import ScreenSafeArea from '../components/ui/ScreenSafeArea';
@@ -322,7 +323,8 @@ const SearchResults = ({route, navigation}: Props): React.ReactElement => {
               accessibilityState={{expanded: showEmptyResults}}
               onPress={() => setShowEmptyResults(previous => !previous)}
               style={{minHeight: 48, padding: 14, marginVertical: 12, borderRadius: 16,
-                backgroundColor: colors.surfaceContainer, flexDirection: 'row', alignItems: 'center', gap: 12}}>
+                backgroundColor: isTV ? colors.surfaceContainer : 'rgba(18,20,28,0.62)', borderColor: isTV ? 'transparent' : 'rgba(255,255,255,0.16)', borderWidth: isTV ? 0 : 1, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 12}}>
+              {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={24} style={StyleSheet.absoluteFill} /> : null}
               <AppText role="labelLarge" style={{flex: 1, color: colors.primary}}>
                 {showEmptyResults ? 'Hide empty results' : 'Show empty results'} ({emptyCount})
               </AppText>
