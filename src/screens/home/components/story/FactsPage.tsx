@@ -1,5 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
+import { BlurView } from 'expo-blur';
+import { isTV } from '../../../../lib/tv/constants';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import AppText from '../../../../components/ui/Text';
 import { useM3Colors } from '../../../../theme/M3PaletteContext';
@@ -30,15 +32,17 @@ const FactCard = ({
   return (
     <View
       style={{
-        backgroundColor: colors.surfaceContainerLow,
-        borderColor: colors.outlineVariant,
+        backgroundColor: isTV ? colors.surfaceContainerLow : 'rgba(18,20,28,0.58)',
+        borderColor: isTV ? colors.outlineVariant : 'rgba(255,255,255,0.16)',
         borderRadius: 20,
         borderWidth: 1,
         flexBasis: '47%',
         flexGrow: 1,
         minHeight: 108,
+        overflow: 'hidden',
         padding: 16,
       }}>
+      {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={28} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
       <MaterialCommunityIcons name={icon} size={26} color={colors.primary} />
       <AppText
         role="titleMediumEmphasized"
@@ -163,12 +167,14 @@ export const FactsPage: React.FC<FactsPageProps> = ({ data }) => {
           </AppText>
           <View
             style={{
-              backgroundColor: colors.surfaceContainerLow,
-              borderColor: colors.outlineVariant,
+              backgroundColor: isTV ? colors.surfaceContainerLow : 'rgba(18,20,28,0.58)',
+              borderColor: isTV ? colors.outlineVariant : 'rgba(255,255,255,0.16)',
               borderRadius: 18,
               borderWidth: 1,
+              overflow: 'hidden',
               padding: 14,
             }}>
+            {!isTV ? <BlurView pointerEvents="none" tint="dark" intensity={28} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} /> : null}
             <AppText role="bodyMedium" style={{ color: colors.onSurface }}>
               {data.awardsText}
             </AppText>
